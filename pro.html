@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VEXTRA PRO | IGCSE HUB</title>
+
+    <link rel="stylesheet" href="pro.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="brand">
+        <div class="brand-logo">V</div>
+
+        <div>
+            <h1>VEXTRA</h1>
+            <span>IGCSE HUB</span>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="rank.html">
+            <i class="fa-solid fa-trophy"></i>
+            Rank Up
+        </a>
+
+        <a href="pro.html" class="active">
+            <i class="fa-solid fa-crown"></i>
+            VEXTRA PRO
+        </a>
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="premium-badge">
+            <i class="fa-solid fa-crown"></i>
+            VEXTRA PREMIUM
+        </div>
+
+        <h2>
+            Upgrade Your
+            <span>IGCSE Journey</span>
+        </h2>
+
+        <p>
+            Unlock powerful learning tools, advanced analytics,
+            exclusive resources and AI-powered study features.
+        </p>
+
+    </section>
+
+
+    <!-- PLANS -->
+
+    <section class="plans-section">
+
+        <div class="section-title">
+
+            <span>CHOOSE YOUR PLAN</span>
+
+            <h2>
+                Find Your Perfect
+                <strong>VEXTRA PRO</strong>
+            </h2>
+
+        </div>
+
+
+        <div class="plans-grid" id="plansGrid"></div>
+
+    </section>
+
+
+    <!-- COMPARISON -->
+
+    <section class="comparison">
+
+        <div class="section-title">
+
+            <span>PLAN COMPARISON</span>
+
+            <h2>
+                Compare All
+                <strong>Features</strong>
+            </h2>
+
+        </div>
+
+        <div class="comparison-table-wrapper">
+
+            <table id="comparisonTable">
+
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                    </tr>
+                </thead>
+
+                <tbody></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- FAQ -->
+
+    <section class="faq">
+
+        <div class="section-title">
+
+            <span>QUESTIONS</span>
+
+            <h2>
+                VEXTRA PRO
+                <strong>FAQ</strong>
+            </h2>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+                What happens after I pay?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="faq-answer">
+                Your payment is submitted for verification.
+                Once approved, your selected VEXTRA PRO plan
+                is activated on your account.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+                Can I upgrade my plan?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="faq-answer">
+                Yes. You can upgrade to a higher VEXTRA PRO
+                plan whenever you want.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+                Which payment methods are available?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="faq-answer">
+                Vodafone Cash, Orange Cash, e& Cash,
+                WE Pay and InstaPay.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- SELECTED PLAN MODAL -->
+
+<div class="modal-overlay" id="planModal">
+
+    <div class="plan-modal">
+
+        <button id="closeModal" class="close-modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-icon">
+            <i class="fa-solid fa-crown"></i>
+        </div>
+
+        <span>SELECTED PLAN</span>
+
+        <h2 id="selectedPlanName">
+            VEXTRA STARTER
+        </h2>
+
+        <div class="selected-price">
+            <strong id="selectedPlanPrice">
+                99
+            </strong>
+            <span>EGP / MONTH</span>
+        </div>
+
+        <p id="selectedPlanDescription"></p>
+
+        <button id="continuePayment" class="continue-btn">
+            Continue to Payment
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="pro.js"></script>
+
+
+<script>
+
+/* =====================================================
+   VEXTRA USER PLAN CHECKER
+===================================================== */
+
+function getVEXTRAUserPlan(email) {
+
+    if (!email) {
+        return null;
+    }
+
+
+    const normalizedEmail =
+        email
+            .trim()
+            .toLowerCase();
+
+
+    const savedPlan =
+        localStorage.getItem(
+            `vextraUserPlan_${normalizedEmail}`
+        );
+
+
+    if (!savedPlan) {
+
+        return null;
+
+    }
+
+
+    try {
+
+        return JSON.parse(
+            savedPlan
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Could not read VEXTRA plan:",
+            error
+        );
+
+        return null;
+
+    }
+
+}
+
+
+/* =====================================================
+   CHECK IF PLAN IS ACTIVE
+===================================================== */
+
+function isVEXTRAPlanActive(email) {
+
+    const plan =
+        getVEXTRAUserPlan(email);
+
+
+    if (!plan) {
+
+        return false;
+
+    }
+
+
+    if (plan.status !== "active") {
+
+        return false;
+
+    }
+
+
+    /* CHECK EXPIRATION */
+
+    if (plan.expiresAt) {
+
+        const expiration =
+            new Date(
+                plan.expiresAt
+            );
+
+
+        if (
+            new Date() >=
+            expiration
+        ) {
+
+            return false;
+
+        }
+
+    }
+
+
+    return true;
+
+}
+
+
+/* =====================================================
+   GET CURRENT USER EMAIL
+===================================================== */
+
+function getCurrentVEXTRAEmail() {
+
+    /*
+     * This checks the email that was entered
+     * into the payment form.
+     *
+     * Later we can connect this directly
+     * to your real login system.
+     */
+
+    const email =
+        localStorage.getItem(
+            "vextraCurrentUserEmail"
+        );
+
+
+    if (!email) {
+
+        return null;
+
+    }
+
+
+    return email
+        .trim()
+        .toLowerCase();
+
+}
+
+
+/* =====================================================
+   CHECK CURRENT USER
+===================================================== */
+
+function checkCurrentVEXTRAPlan() {
+
+    const email =
+        getCurrentVEXTRAEmail();
+
+
+    if (!email) {
+
+        return {
+
+            loggedIn: false,
+
+            active: false,
+
+            plan: null
+
+        };
+
+    }
+
+
+    const plan =
+        getVEXTRAUserPlan(
+            email
+        );
+
+
+    if (!plan) {
+
+        return {
+
+            loggedIn: true,
+
+            active: false,
+
+            plan: null
+
+        };
+
+    }
+
+
+    return {
+
+        loggedIn: true,
+
+        active:
+            isVEXTRAPlanActive(
+                email
+            ),
+
+        plan: plan
+
+    };
+
+}
+
+const result =
+    checkCurrentVEXTRAPlan();
+
+console.log(
+    "VEXTRA PLAN STATUS:",
+    result
+);
+
+
+
+</script>
+
+
+</body>
+</html>

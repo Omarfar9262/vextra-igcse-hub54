@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="VEXTRA IGCSE HUB — Rank Up, XP, achievements and study progress.">
+<meta name="theme-color" content="#071426">
+<title>Rank Up | VEXTRA IGCSE HUB</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+.rank-main-card{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:30px}.rank-left{display:flex;align-items:center;gap:20px}.rank-badge{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;font-size:35px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}.xp-summary{display:flex;gap:30px;text-align:right}.xp-number strong{font-size:36px;display:block}.xp-number span,.next-rank span,.small{font-size:12px;opacity:.65}.progress-card{padding:28px}.progress-header,.progress-bottom,.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress-track,.mini-progress{height:12px;background:rgba(255,255,255,.08);border-radius:20px;overflow:hidden;margin:18px 0}.progress-fill,.mini-progress span{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#8b5cf6);border-radius:20px;transition:width .6s}.rank-stats-grid{grid-template-columns:repeat(4,1fr)}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{padding:22px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}.feature-card:hover{transform:translateY(-3px)}.mission-card,.subject-card,.achievement-card,.roadmap-card,.report-card{padding:22px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}.mission-card.completed,.achievement-card.locked,.roadmap-card.locked{opacity:.5}.achievement-card.unlocked,.roadmap-card.current{border-color:rgba(56,189,248,.5)}.mini-icon,.badge-icon{font-size:30px}.lock{opacity:.65}.activity-history{padding:10px 22px}.activity-row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.07)}.leader-row{display:grid;grid-template-columns:55px 1fr auto;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.07)}.toast{position:fixed;right:25px;bottom:25px;z-index:9999;padding:15px 20px;border-radius:14px;background:#0b1930;border:1px solid rgba(255,255,255,.12);box-shadow:0 15px 45px rgba(0,0,0,.3);transform:translateY(130px);opacity:0;transition:.3s}.toast.show{transform:translateY(0);opacity:1}@media(max-width:900px){.rank-main-card{flex-direction:column;align-items:flex-start}.xp-summary{text-align:left}.rank-stats-grid,.feature-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.rank-stats-grid,.feature-grid{grid-template-columns:1fr}.rank-left{align-items:flex-start}.progress-header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-icon">V</span><span>VEXTRA <b>IGCSE HUB</b></span></a>
+<nav><a href="index.html">Home</a><a href="past-papers.html">Past Papers</a><a href="percentage.html">Calculator</a><a href="pro.html">PRO</a><a class="active" href="rank.html">Rank Up</a><a href="team-login.html">Team</a><a href="admin-login.html">Admin</a></nav>
+</header>
+
+<main>
+<section class="hero container">
+<div class="glow g1"></div><div class="glow g2"></div>
+<span class="eyebrow"><i class="fa-solid fa-chart-line"></i> STUDENT PROGRESS</span>
+<h1>Rank Up.<br><span>Prepare stronger.</span></h1>
+<p>Earn XP, complete missions, build streaks, unlock achievements and climb the VEXTRA ranks.</p>
+<div class="actions"><a class="btn primary" href="index.html">🏠 Back Home</a><a class="btn secondary" href="past-papers.html">📚 Practice Past Papers</a></div>
+<div id="currentDate" class="rank-date"></div>
+</section>
+
+<section class="section container"><div class="rank-main-card panel"><div class="rank-left"><div class="rank-badge" id="rankBadge">🌱</div><div><span class="eyebrow">CURRENT RANK</span><h2 id="currentRank">BEGINNER</h2><p id="rankDescription">Your VEXTRA journey starts here.</p></div></div><div class="xp-summary"><div class="xp-number"><strong id="totalXP">0</strong><span>XP</span></div><div class="next-rank"><span>NEXT RANK</span><strong id="nextRank">LEARNER</strong></div></div></div></section>
+
+<section class="section container"><div class="progress-card panel"><div class="progress-header"><div><span class="eyebrow">RANK PROGRESS</span><h3><span id="currentRankProgress">BEGINNER</span> → <span id="nextRankProgress">LEARNER</span></h3></div><strong id="progressPercentage">0%</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div class="progress-bottom"><span id="currentXPText">0 XP</span><span id="nextXPText">100 XP</span></div><p id="xpRemaining">100 XP until LEARNER</p></div></section>
+
+<section class="section container"><div class="grid three rank-stats-grid">
+<article class="card"><div class="icon">⚡</div><h3>Total XP</h3><p>Your total experience.</p><strong id="statXP" class="rank-stat-number">0</strong></article>
+<article class="card"><div class="icon">🔥</div><h3>Streak</h3><p>Consecutive study days.</p><strong id="streak" class="rank-stat-number">0</strong><span>DAYS</span></article>
+<article class="card"><div class="icon">🏆</div><h3>Achievements</h3><p>Badges unlocked.</p><strong id="achievementCount" class="rank-stat-number">0</strong></article>
+<article class="card"><div class="icon">⭐</div><h3>Level</h3><p>Your XP level.</p><strong id="level" class="rank-stat-number">1</strong></article>
+</div></section>
+
+<section class="section container"><div class="section-head"><div><span class="eyebrow">🔥 DAILY STREAK</span><h2>Keep your <span>momentum.</span></h2></div></div><div class="panel" style="padding:24px"><div class="progress-header"><div><strong id="streakTitle">0 day streak</strong><p class="small">Claim daily XP once per day.</p></div><strong id="streakBonus">+10 XP</strong></div><div class="mini-progress"><span id="streakProgress" style="width:0%"></span></div><button class="btn primary" id="dailyStreakBtn" type="button">Claim Daily XP</button></div></section>
+
+<section class="section container"><div class="section-head"><div><span class="eyebrow">🎯 MISSIONS</span><h2>Today's <span>Challenges.</span></h2></div></div><div class="feature-grid" id="missionsGrid"></div></section>
+
+<section class="section container"><div class="section-head"><div><span class="eyebrow">📚 SUBJECT PROGRESS</span><h2>Know your <span>strengths.</span></h2></div></div><div class="feature-grid" id="subjectsGrid"></div></section>
+
+<section class="section container"><div class="section-head"><div><span class="eyebrow">🏅 ACHIEVEMENTS</span><h2>Your <span>Achievements.</span></h2></div><strong id="achievementProgress">0 / 10</strong></div><div class="feature-grid" id="achievementsGrid"></div></section>
+
+<section class="section container"><div class="section-head"><div><span class="eyebrow">🎁 RANK REWARDS</span><h2>Unlock <span>rewards.</span></h2></div></div><div class="feature-grid" id="rankRoadmap"></div></section>
+
+<section class="section container"><div class="section-head"><div><span class="eyebrow">⚡ EARN XP</span><h2>Ways to <span>Rank Up.</span></h2></div></div><div class="grid three">
+<article class="card"><div class="icon">📚</div><h3>Complete Past Paper</h3><p>Finish an IGCSE paper.</p><strong>+50 XP</strong><br><button class="btn primary earn-btn" data-xp="50" data-action="paper">Earn XP</button></article>
+<article class="card"><div class="icon">🧠</div><h3>Complete Quiz</h3><p>Complete an educational quiz.</p><strong>+30 XP</strong><br><button class="btn primary earn-btn" data-xp="30" data-action="quiz">Earn XP</button></article>
+<article class="card"><div class="icon">🎯</div><h3>Score 80%+</h3><p>Get an excellent score.</p><strong>+40 XP</strong><br><button class="btn primary earn-btn" data-xp="40" data-action="score">Earn XP</button></article>
+</div></section>
+
+<section class="section container"><div class="section-head"><div><span class="eyebrow">📊 WEEKLY REPORT</span><h2>Your <span>study summary.</span></h2></div></div><div class="feature-grid" id="reportGrid"></div></section>
+
+<section class="section container"><div class="section-head"><div><span class="eyebrow">🏆 LEADERBOARD</span><h2>VEXTRA <span>Leaderboard.</span></h2></div></div><div class="panel" style="padding:10px 22px" id="leaderboard"></div></section>
+
+<section class="section container"><div class="section-head"><div><span class="eyebrow">🔒 ADVANCED FEATURES</span><h2>More ways to <span>improve.</span></h2></div></div><div class="feature-grid">
+<article class="feature-card"><div class="mini-icon">🤖</div><h3>AI Study Advisor</h3><p>Personalized study recommendations.</p><strong class="lock">🔒 PRO feature</strong></article>
+<article class="feature-card"><div class="mini-icon">📈</div><h3>Advanced Analytics</h3><p>Detailed performance trends.</p><strong class="lock">🔒 Scholar+ feature</strong></article>
+<article class="feature-card"><div class="mini-icon">🎁</div><h3>Exclusive Rewards</h3><p>Future rewards for high ranks.</p><strong class="lock">🔒 Elite feature</strong></article>
+</div></section>
+
+<section class="section container"><div class="section-head"><div><span class="eyebrow">🕘 ACTIVITY</span><h2>Recent XP <span>Activity.</span></h2></div></div><div class="panel activity-history" id="activityHistory"></div></section>
+
+<section class="section container"><div class="pro-banner"><div><span class="eyebrow">PROGRESS MANAGEMENT</span><h2>Reset your <span>progress.</span></h2><p>This resets Rank Up data stored on this browser.</p></div><button class="btn secondary" id="resetProgress">Reset Progress</button></div></section>
+</main>
+
+<div class="toast" id="xpToast"><strong id="toastTitle">XP Earned!</strong>&nbsp; <span id="toastMessage"></span></div>
+
+<footer><b>VEXTRA IGCSE HUB</b><span>© 2026 VEXTRA IGCSE HUB. All Rights Reserved.</span></footer>
+<script src="js/main.js"></script>
+
+<script>
+(() => {
+const KEY="vextra_rank_progress_v3";
+const RANKS=[
+["BEGINNER",0,"🌱","Your VEXTRA journey starts here.","Basic Rank Up access."],
+["LEARNER",100,"📖","You're building a strong study habit.","Learner badge unlocked."],
+["EXPLORER",300,"🧭","You're exploring the IGCSE world.","Explorer badge unlocked."],
+["CHALLENGER",600,"⚡","You're taking on bigger challenges.","Challenge missions unlocked."],
+["ACHIEVER",1000,"🎯","Your consistency is starting to show.","Achievement rewards unlocked."],
+["SCHOLAR",1500,"🎓","You're becoming a serious scholar.","Advanced analytics preview."],
+["EXPERT",2200,"🧠","Your knowledge is growing.","Expert badge unlocked."],
+["MASTER",3200,"💎","You've mastered the progression system.","Master rewards unlocked."],
+["ELITE",4500,"👑","You're among the strongest learners.","Elite rewards unlocked."],
+["IGCSE LEGEND",6500,"🏆","The highest VEXTRA milestone.","Legend status unlocked."]
+];
+const SUBJECTS=["Physics","Chemistry","Biology","Mathematics","Computer Science","English"];
+const ACH=[
+["first","🌱","First Step","Earn your first XP",s=>s.xp>=1],
+["500","⚡","500 XP","Reach 500 XP",s=>s.xp>=500],
+["1000","🎯","1K Club","Reach 1,000 XP",s=>s.xp>=1000],
+["streak3","🔥","3-Day Warrior","Reach a 3-day streak",s=>s.streak>=3],
+["streak7","🔥","7-Day Warrior","Reach a 7-day streak",s=>s.streak>=7],
+["papers","📚","Paper Collector","Complete 5 papers",s=>s.actions.paper>=5],
+["quizzes","🧠","Quiz Builder","Complete 5 quizzes",s=>s.actions.quiz>=5],
+["score","💯","Excellent Score","Record a 80%+ score",s=>s.actions.score>=1],
+["level5","⭐","Level 5","Reach level 5",s=>level(s.xp)>=5],
+["elite","👑","Elite Student","Reach Elite rank",s=>s.xp>=4500]
+];
+const MISSIONS=[
+["paper","📚","Paper Practice","Complete a past paper",50,"paper"],
+["quiz","🧠","Quiz Time","Complete a quiz",30,"quiz"],
+["score","🎯","High Score","Score 80%+",40,"score"],
+["study","⏱️","Study Session","Complete a study session",30,"study"],
+["review","🔎","Revision Review","Review a weak subject",20,"review"],
+["daily","📅","Daily Return","Claim daily XP",10,"daily"]
+];
+const fresh=()=>({xp:0,streak:0,lastDaily:"",lastLogin:"",actions:{paper:0,quiz:0,score:0,study:0,review:0,daily:0},subjects:Object.fromEntries(SUBJECTS.map(x=>[x,0])),missions:{},history:[],achievements:[]});
+let s=(()=>{try{return {...fresh(),...(JSON.parse(localStorage.getItem(KEY))||{})}}catch(e){return fresh()}})();
+s.actions={...fresh().actions,...(s.actions||{})};s.subjects={...fresh().subjects,...(s.subjects||{})};
+const today=()=>new Date().toISOString().slice(0,10);
+const level=x=>Math.floor(x/250)+1;
+const rank=x=>{let r=RANKS[0];RANKS.forEach(z=>{if(x>=z[1])r=z});return r};
+const next=x=>RANKS.find(z=>x<z[1]);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(s));
+const toast=(t,m)=>{document.getElementById("toastTitle").textContent=t;document.getElementById("toastMessage").textContent=m;let e=document.getElementById("xpToast");e.classList.add("show");clearTimeout(window.vxToast);window.vxToast=setTimeout(()=>e.classList.remove("show"),2400)};
+function history(label,xp){s.history.unshift({label,xp,time:new Date().toLocaleString()});s.history=s.history.slice(0,15)}
+function achievements(){ACH.forEach(a=>{if(!s.achievements.includes(a[0])&&a[4](s)){s.achievements.push(a[0]);setTimeout(()=>toast("Achievement Unlocked!",a[1]+" "+a[2]),100)}})}
+function addXP(xp,label,action){s.xp+=xp;if(action)s.actions[action]=(s.actions[action]||0)+1;history(label,xp);achievements();save();render();toast("XP Earned!",`+${xp} XP — ${label}`)}
+function claimDaily(){let d=today();if(s.lastDaily===d){toast("Already Claimed","Come back tomorrow.");return}if(s.lastLogin){let gap=(new Date(d)-new Date(s.lastLogin))/86400000;s.streak=gap===1?s.streak+1:1}else s.streak=1;s.lastLogin=d;s.lastDaily=d;s.actions.daily++;addXP(10,"Daily login","daily")}
+function mission(id){let m=MISSIONS.find(x=>x[0]===id),key=today()+"_"+id;if(!m||s.missions[key]){toast("Mission Complete","Already completed today.");return}s.missions[key]=true;if(id==="daily"){claimDaily();return}addXP(m[4],m[2],m[5])}
+function render(){
+let r=rank(s.xp),n=next(s.xp);
+document.getElementById("rankBadge").textContent=r[2];document.getElementById("currentRank").textContent=r[0];document.getElementById("rankDescription").textContent=r[3];document.getElementById("totalXP").textContent=s.xp.toLocaleString();document.getElementById("statXP").textContent=s.xp.toLocaleString();document.getElementById("level").textContent=level(s.xp);document.getElementById("streak").textContent=s.streak;
+document.getElementById("currentRankProgress").textContent=r[0];document.getElementById("nextRank").textContent=n?n[0]:"MAX RANK";document.getElementById("nextRankProgress").textContent=n?n[0]:"MAX RANK";
+let pct=n?Math.max(0,Math.min(100,(s.xp-r[1])/(n[1]-r[1])*100)):100;document.getElementById("progressFill").style.width=pct+"%";document.getElementById("progressPercentage").textContent=Math.round(pct)+"%";document.getElementById("currentXPText").textContent=s.xp+" XP";document.getElementById("nextXPText").textContent=n?n[1]+" XP":"MAX";document.getElementById("xpRemaining").textContent=n?`${n[1]-s.xp} XP until ${n[0]}`:"You reached IGCSE LEGEND!";
+document.getElementById("achievementCount").textContent=s.achievements.length;document.getElementById("achievementProgress").textContent=`${s.achievements.length} / ${ACH.length}`;
+document.getElementById("missionsGrid").innerHTML=MISSIONS.map(m=>{let done=s.missions[today()+"_"+m[0]];return `<article class="mission-card ${done?"completed":""}"><div class="card-top"><div class="mini-icon">${m[1]}</div><strong>${done?"✓ DONE":"+"+m[4]+" XP"}</strong></div><h3>${m[2]}</h3><p>${m[3]}</p><button class="btn ${done?"secondary":"primary"} mission-btn" data-id="${m[0]}" ${done?"disabled":""}>${done?"Completed":"Complete Mission"}</button></article>`}).join("");
+document.getElementById("subjectsGrid").innerHTML=SUBJECTS.map(x=>{let c=s.subjects[x],p=Math.min(100,c*10);return `<article class="subject-card"><div class="card-top"><div class="mini-icon">📚</div><strong>${p}%</strong></div><h3>${x}</h3><p>${c} tracked activities</p><div class="mini-progress"><span style="width:${p}%"></span></div><button class="btn secondary subject-btn" data-subject="${x}">Add Practice</button></article>`}).join("");
+document.getElementById("achievementsGrid").innerHTML=ACH.map(a=>{let ok=s.achievements.includes(a[0]);return `<article class="achievement-card ${ok?"unlocked":"locked"}"><div class="badge-icon">${a[1]}</div><h3>${a[2]}</h3><p>${a[3]}</p><span>${ok?"✓ UNLOCKED":"🔒 LOCKED"}</span></article>`}).join("");
+document.getElementById("rankRoadmap").innerHTML=RANKS.map(z=>`<article class="roadmap-card ${r[0]===z[0]?"current":""} ${s.xp>=z[1]?"":"locked"}"><div class="card-top"><div class="mini-icon">${z[2]}</div><strong>${s.xp>=z[1]?"✓":"🔒"}</strong></div><h3>${z[0]}</h3><p>${z[3]}</p><strong>${z[1].toLocaleString()} XP</strong><p>🎁 ${z[4]}</p></article>`).join("");
+let week=s.history.filter(x=>Date.now()-new Date(x.time).getTime()<604800000).reduce((a,x)=>a+x.xp,0);
+document.getElementById("reportGrid").innerHTML=`<article class="report-card"><small>XP THIS WEEK</small><h2>+${week}</h2><p>Last 7 days.</p></article><article class="report-card"><small>PAPERS</small><h2>${s.actions.paper}</h2><p>Paper activities.</p></article><article class="report-card"><small>QUIZZES</small><h2>${s.actions.quiz}</h2><p>Quiz activities.</p></article><article class="report-card"><small>LEVEL</small><h2>${level(s.xp)}</h2><p>Current level.</p></article><article class="report-card"><small>STREAK</small><h2>${s.streak}</h2><p>Consecutive days.</p></article><article class="report-card"><small>RANK</small><h2>${r[0]}</h2><p>Current milestone.</p></article>`;
+let leaders=[["VEXTRA Student",8420],["Future Scholar",7310],["Paper Master",6520],["You",s.xp],["Study Champion",5240]].sort((a,b)=>b[1]-a[1]);document.getElementById("leaderboard").innerHTML=leaders.map((x,i)=>`<div class="leader-row"><strong>${["🥇","🥈","🥉"][i]||"#"+(i+1)}</strong><span>${x[0]}${x[0]==="You"?" (YOU)":""}</span><b>${x[1].toLocaleString()} XP</b></div>`).join("");
+document.getElementById("activityHistory").innerHTML=s.history.length?s.history.map(x=>`<div class="activity-row"><span>⚡ ${x.label}<br><small>${x.time}</small></span><strong>+${x.xp} XP</strong></div>`).join(""):`<div style="text-align:center;padding:30px;opacity:.7">No XP activity yet.</div>`;
+let claimed=s.lastDaily===today();document.getElementById("streakTitle").textContent=`${s.streak} day${s.streak===1?"":"s"} streak`;document.getElementById("streakBonus").textContent=claimed?"CLAIMED":"+10 XP";document.getElementById("dailyStreakBtn").disabled=claimed;document.getElementById("dailyStreakBtn").textContent=claimed?"Daily XP Claimed ✓":"Claim Daily XP";document.getElementById("streakProgress").style.width=Math.min(100,(s.streak%7||7)/7*100)+"%";
+}
+document.addEventListener("click",e=>{let b=e.target.closest(".earn-btn");if(b){let labels={paper:"Past paper completed",quiz:"Quiz completed",score:"80%+ score achieved"};addXP(+b.dataset.xp,labels[b.dataset.action],b.dataset.action);return}let m=e.target.closest(".mission-btn");if(m){mission(m.dataset.id);return}let sub=e.target.closest(".subject-btn");if(sub){let n=sub.dataset.subject;s.subjects[n]++;addXP(5,n+" practice added","review")}});
+document.getElementById("dailyStreakBtn").onclick=claimDaily;
+document.getElementById("resetProgress").onclick=()=>{if(confirm("Reset all VEXTRA Rank Up progress on this browser?")){localStorage.removeItem(KEY);s=fresh();save();render();toast("Progress Reset","Your Rank Up data was reset.")}};
+document.getElementById("currentDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+achievements();save();render();
+})();
+</script>
+</body>
+</html>

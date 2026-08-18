@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | VEXTRA IGCSE HUB</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="auth-wrap">
+
+    <section class="auth-card">
+
+        <div class="brand-icon">V</div>
+
+        <span class="eyebrow">VEXTRA ADMIN</span>
+
+        <h1>Admin Login</h1>
+
+        <p>
+            Enter your VEXTRA administrator credentials
+            to access the admin area.
+        </p>
+
+        <label for="adminUser">Username</label>
+        <input
+            id="adminUser"
+            type="text"
+            placeholder="Enter admin username"
+            autocomplete="username"
+        >
+
+        <label for="adminPass">Password</label>
+        <input
+            id="adminPass"
+            type="password"
+            placeholder="Enter admin password"
+            autocomplete="current-password"
+        >
+
+        <button
+            class="btn primary"
+            type="button"
+            onclick="VEXTRA.adminLogin()"
+        >
+            LOGIN
+        </button>
+
+        <small id="adminMsg"></small>
+
+        <a href="index.html">← Back Home</a>
+
+    </section>
+
+</main>
+
+<script>
+const ADMIN_USERNAME = "VEXTRA_ADMIN";
+const ADMIN_PASSWORD = "VEXTRA2026";
+
+window.VEXTRA = window.VEXTRA || {};
+
+VEXTRA.adminLogin = function () {
+
+    const username = document.getElementById("adminUser").value.trim();
+    const password = document.getElementById("adminPass").value;
+    const message = document.getElementById("adminMsg");
+
+    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+
+        message.textContent = "Login successful! Opening Admin Panel...";
+        message.style.color = "#22c55e";
+
+        setTimeout(() => {
+            window.location.href = "admin.html";
+        }, 700);
+
+    } else {
+
+        message.textContent = "Incorrect username or password.";
+        message.style.color = "#ef4444";
+
+    }
+};
+</script>
+
+</body>
+
+<script>
+/* =====================================================
+   VEXTRA ADMIN - NEW PAYMENT LISTENER
+===================================================== */
+
+window.addEventListener("storage", function(event) {
+
+    if (event.key !== "vextraPaymentRequests") {
+        return;
+    }
+
+    if (!event.newValue) {
+        return;
+    }
+
+    let payments = [];
+
+    try {
+        payments = JSON.parse(event.newValue);
+    } catch (error) {
+        console.error("Could not read payments:", error);
+        return;
+    }
+
+    if (!payments.length) {
+        return;
+    }
+
+    const payment = payments[0];
+
+    showPaymentMessage(payment);
+
+});
+
+
+/* =====================================================
+   SHOW NEW PAYMENT POPUP
+===================================================== */
+
+function showPaymentMessage(payment) {
+
+    const oldPopup =
+        document.getElementById("vextraPaymentPopup");
+
+    if (oldPopup) {
+        oldPopup.remove();
+    }
+
+
+    const popup =
+        document.createElement("div");
+
+    popup.id = "vextraPaymentPopup";
+
+
+    popup.innerHTML = `
+
+        <div style="
+            position:relative;
+            width:500px;
+            max-width:90%;
+            max-height:90vh;
+            overflow-y:auto;
+            background:white;
+            border-radius:20px;
+            padding:30px;
+            box-shadow:0 25px 70px rgba(0,0,0,.35);
+            font-family:Arial,sans-serif;
+        ">
+
+            <button
+                id="closePaymentPopup"
+                style="
+                    position:absolute;
+                    top:15px;
+                    right:15px;
+                    border:none;
+                    background:#eeeeee;
+                    width:35px;
+                    height:35px;
+                    border-radius:50%;
+                    font-size:20px;
+                    cursor:pointer;
+                "
+            >
+                ×
+            </button>
+
+
+            <div style="
+                text-align:center;
+                font-size:45px;
+            ">
+                🔔
+            </div>
+
+
+            <h2 style="text-align:center;">
+                NEW PAYMENT RECEIVED!
+            </h2>
+
+
+            <p style="text-align:center;">
+                A new payment request has been submitted.
+            </p>
+
+
+            <div style="
+                background:#f5f7fb;
+                border-radius:12px;
+                padding:15px;
+                margin-top:20px;
+            ">
+
+                <p>
+                    <strong>Request ID:</strong><br>
+                    ${payment.id}
+                </p>
+
+                <p>
+                    <strong>Student:</strong><br>
+                    ${payment.customer.name}
+                </p>
+
+                <p>
+                    <strong>Email:</strong><br>
+                    ${payment.customer.email}
+                </p>
+
+                <p>
+                    <strong>Phone:</strong><br>
+                    ${payment.customer.phone}
+                </p>
+
+                <p>
+                    <strong>Payment Method:</strong><br>
+                    ${payment.payment.methodName}
+                </p>
+
+                <p>
+                    <strong>Transaction ID:</strong><br>
+                    <b>${payment.payment.transactionId}</b>
+                </p>
+
+                <p>
+                    <strong>Amount:</strong><br>
+                    ${payment.plan.price} EGP
+                </p>
+
+                <p>
+                    <strong>Payment Date:</strong><br>
+                    ${payment.payment.paymentDate}
+                </p>
+
+            </div>
+
+
+            <button
+                id="adminPaymentClose"
+                style="
+                    width:100%;
+                    margin-top:20px;
+                    padding:14px;
+                    border:none;
+                    border-radius:10px;
+                    background:#071a3d;
+                    color:white;
+                    font-weight:bold;
+                    cursor:pointer;
+                "
+            >
+                OK — GOT IT
+            </button>
+
+        </div>
+
+    `;
+
+
+    popup.style.position = "fixed";
+    popup.style.inset = "0";
+    popup.style.background = "rgba(0,0,0,.55)";
+    popup.style.display = "flex";
+    popup.style.alignItems = "center";
+    popup.style.justifyContent = "center";
+    popup.style.zIndex = "999999";
+    popup.style.padding = "20px";
+
+
+    document.body.appendChild(popup);
+
+
+    document
+        .getElementById("closePaymentPopup")
+        .onclick = () => popup.remove();
+
+
+    document
+        .getElementById("adminPaymentClose")
+        .onclick = () => popup.remove();
+
+}
+</script>
+
+</body>
+</html>
+
+</html>

@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="VEXTRA IGCSE HUB percentage calculator. Calculate your marks percentage instantly."
+    >
+
+    <title>
+        Percentage Calculator | VEXTRA IGCSE HUB
+    </title>
+<link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* =====================================================
+           VEXTRA PERCENTAGE CALCULATOR
+           Page-specific styling
+        ===================================================== */
+
+        .calculator-page {
+            padding-bottom: 80px;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .calculator-hero {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .calculator-hero .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 9px 15px;
+
+            border-radius: 999px;
+
+            border: 1px solid rgba(82, 168, 255, .22);
+
+            background:
+                rgba(47, 128, 237, .08);
+
+            color: #6dbbff;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            letter-spacing: 1.4px;
+
+            text-transform: uppercase;
+        }
+
+        .calculator-hero .eyebrow::before {
+            content: "";
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #55b1ff;
+
+            box-shadow:
+                0 0 12px rgba(85, 177, 255, .8);
+        }
+
+        .calculator-hero h1 {
+            margin-top: 22px;
+
+            font-size:
+                clamp(46px, 7vw, 78px);
+
+            line-height: .98;
+
+            letter-spacing: -4px;
+
+            color: #ffffff;
+        }
+
+        .calculator-hero h1 span {
+            color: #55b1ff;
+        }
+
+        .calculator-hero p {
+            max-width: 650px;
+
+            margin: 22px auto 0;
+
+            color: #8da2b8;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+        }
+
+
+        /* ================= MAIN CALCULATOR ================= */
+
+        .percentage-wrapper {
+            width: min(900px, 100%);
+
+            margin: 52px auto 0;
+        }
+
+        .percentage-card {
+
+            position: relative;
+
+            padding: 30px;
+
+            border-radius: 24px;
+
+            border:
+                1px solid rgba(255, 255, 255, .09);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(14, 37, 61, .94),
+                    rgba(6, 20, 34, .97)
+                );
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, .28);
+
+            overflow: hidden;
+        }
+
+        .percentage-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 260px;
+            height: 260px;
+
+            top: -150px;
+            right: -100px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(47, 128, 237, .11);
+
+            filter: blur(10px);
+
+            pointer-events: none;
+        }
+
+
+        /* ================= CARD HEADER ================= */
+
+        .calculator-header {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 28px;
+        }
+
+        .calculator-icon {
+
+            width: 48px;
+            height: 48px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(47, 128, 237, .22),
+                    rgba(47, 128, 237, .08)
+                );
+
+            border:
+                1px solid rgba(85, 177, 255, .15);
+
+            font-size: 22px;
+
+            box-shadow:
+                0 10px 25px rgba(47, 128, 237, .10);
+        }
+
+        .calculator-header h2 {
+
+            font-size: 19px;
+
+            color: #ffffff;
+        }
+
+        .calculator-header p {
+
+            margin-top: 4px;
+
+            color: #71879d;
+
+            font-size: 11px;
+        }
+
+
+        /* ================= INPUT GRID ================= */
+
+        .input-grid {
+
+            position: relative;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 14px;
+        }
+
+        .input-box {
+
+            padding: 19px;
+
+            border-radius: 16px;
+
+            border:
+                1px solid rgba(255, 255, 255, .07);
+
+            background:
+                rgba(4, 17, 29, .75);
+
+            transition:
+                border-color .25s,
+                box-shadow .25s,
+                transform .25s;
+        }
+
+        .input-box:hover {
+
+            border-color:
+                rgba(85, 177, 255, .18);
+
+        }
+
+        .input-box:focus-within {
+
+            border-color:
+                rgba(85, 177, 255, .55);
+
+            box-shadow:
+                0 0 0 4px rgba(47, 128, 237, .07);
+        }
+
+        .input-box label {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 10px;
+
+            color: #91a6bb;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            letter-spacing: .9px;
+
+            text-transform: uppercase;
+        }
+
+        .input-box label span {
+
+            color: #527089;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            letter-spacing: 0;
+        }
+
+        .input-box input {
+
+            width: 100%;
+
+            height: 52px;
+
+            padding: 0 15px;
+
+            border-radius: 11px;
+
+            border:
+                1px solid rgba(255, 255, 255, .08);
+
+            outline: none;
+
+            background:
+                #071625;
+
+            color: #ffffff;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            transition: .2s;
+        }
+
+        .input-box input::placeholder {
+
+            color: #425a70;
+        }
+
+        .input-box input:focus {
+
+            border-color:
+                rgba(85, 177, 255, .55);
+
+            background:
+                #081a2c;
+        }
+
+
+        /* ================= BUTTONS ================= */
+
+        .calculator-actions {
+
+            position: relative;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr auto;
+
+            gap: 10px;
+
+            margin-top: 16px;
+        }
+
+        .calculate-btn,
+        .clear-btn {
+
+            height: 50px;
+
+            border-radius: 11px;
+
+            font-family: inherit;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            letter-spacing: .5px;
+
+            cursor: pointer;
+
+            transition:
+                transform .2s,
+                box-shadow .2s,
+                background .2s;
+        }
+
+        .calculate-btn {
+
+            border: none;
+
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2f80ed,
+                    #1762b8
+                );
+
+            box-shadow:
+                0 12px 28px rgba(47, 128, 237, .20);
+        }
+
+        .calculate-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 16px 35px rgba(47, 128, 237, .28);
+        }
+
+        .clear-btn {
+
+            min-width: 110px;
+
+            padding: 0 18px;
+
+            border:
+                1px solid rgba(255, 255, 255, .09);
+
+            background:
+                rgba(255, 255, 255, .035);
+
+            color: #8da2b8;
+        }
+
+        .clear-btn:hover {
+
+            transform: translateY(-2px);
+
+            background:
+                rgba(255, 255, 255, .07);
+
+            color: #ffffff;
+        }
+
+
+        /* ================= RESULT ================= */
+
+        .result-panel {
+
+            position: relative;
+
+            margin-top: 18px;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            border:
+                1px solid rgba(85, 177, 255, .13);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(47, 128, 237, .08),
+                    rgba(255, 255, 255, .025)
+                );
+
+            overflow: hidden;
+        }
+
+        .result-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+        }
+
+        .result-label {
+
+            color: #7f96ac;
+
+            font-size: 9px;
+
+            font-weight: 900;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+        }
+
+        .grade-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 78px;
+
+            padding: 7px 12px;
+
+            border-radius: 999px;
+
+            border:
+                1px solid rgba(85, 177, 255, .16);
+
+            background:
+                rgba(47, 128, 237, .09);
+
+            color: #69b9ff;
+
+            font-size: 9px;
+
+            font-weight: 900;
+
+            letter-spacing: .7px;
+        }
+
+        .result-number {
+
+            margin-top: 8px;
+
+            font-size:
+                clamp(48px, 8vw, 70px);
+
+            line-height: 1;
+
+            font-weight: 900;
+
+            letter-spacing: -3px;
+
+            color: #ffffff;
+        }
+
+        .result-number span {
+
+            color: #55b1ff;
+
+            font-size: .55em;
+
+            letter-spacing: -1px;
+        }
+
+        .result-message {
+
+            margin-top: 9px;
+
+            color: #71879d;
+
+            font-size: 11px;
+        }
+
+
+        /* ================= PROGRESS BAR ================= */
+
+        .progress-area {
+
+            margin-top: 22px;
+        }
+
+        .progress-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 8px;
+
+            color: #627a91;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: .7px;
+        }
+
+        .progress-track {
+
+            width: 100%;
+
+            height: 8px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(255, 255, 255, .06);
+
+            overflow: hidden;
+        }
+
+        .progress-fill {
+
+            width: 0%;
+
+            height: 100%;
+
+            border-radius: inherit;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #1762b8,
+                    #55b1ff
+                );
+
+            box-shadow:
+                0 0 15px rgba(85, 177, 255, .25);
+
+            transition:
+                width .6s ease;
+        }
+
+
+        /* ================= QUICK EXAMPLES ================= */
+
+        .quick-section {
+
+            margin-top: 45px;
+        }
+
+        .quick-heading {
+
+            display: flex;
+
+            align-items: end;
+
+            justify-content: space-between;
+
+            margin-bottom: 15px;
+        }
+
+        .quick-heading h2 {
+
+            font-size: 20px;
+
+            color: #ffffff;
+        }
+
+        .quick-heading p {
+
+            color: #627a91;
+
+            font-size: 10px;
+        }
+
+        .quick-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 10px;
+        }
+
+        .quick-card {
+
+            padding: 17px;
+
+            border-radius: 14px;
+
+            border:
+                1px solid rgba(255, 255, 255, .07);
+
+            background:
+                rgba(9, 27, 45, .68);
+
+            transition: .25s;
+
+            cursor: pointer;
+        }
+
+        .quick-card:hover {
+
+            transform: translateY(-3px);
+
+            border-color:
+                rgba(85, 177, 255, .20);
+
+            background:
+                rgba(13, 38, 62, .80);
+        }
+
+        .quick-card small {
+
+            display: block;
+
+            color: #5e758b;
+
+            font-size: 8px;
+
+            font-weight: 900;
+
+            letter-spacing: .7px;
+
+            text-transform: uppercase;
+        }
+
+        .quick-card strong {
+
+            display: block;
+
+            margin-top: 6px;
+
+            color: #ffffff;
+
+            font-size: 13px;
+        }
+
+        .quick-card span {
+
+            display: block;
+
+            margin-top: 3px;
+
+            color: #55b1ff;
+
+            font-size: 10px;
+
+            font-weight: 800;
+        }
+
+
+        /* ================= INFO SECTION ================= */
+
+        .calculator-info {
+
+            margin-top: 18px;
+
+            padding: 18px 20px;
+
+            border-radius: 15px;
+
+            border:
+                1px solid rgba(255, 255, 255, .06);
+
+            background:
+                rgba(255, 255, 255, .02);
+
+            color: #60788f;
+
+            font-size: 10px;
+
+            line-height: 1.7;
+        }
+
+        .calculator-info strong {
+
+            color: #8da2b8;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 700px) {
+
+            .calculator-hero h1 {
+
+                letter-spacing: -2.5px;
+
+            }
+
+            .percentage-card {
+
+                padding: 20px;
+
+                border-radius: 19px;
+
+            }
+
+            .input-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .calculator-actions {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .clear-btn {
+
+                width: 100%;
+
+            }
+
+            .quick-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+            }
+
+            .quick-heading {
+
+                align-items: start;
+
+                flex-direction: column;
+
+                gap: 5px;
+
+            }
+
+        }
+
+        @media (max-width: 430px) {
+
+            .quick-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .result-panel {
+
+                padding: 20px;
+
+            }
+
+            .calculator-header h2 {
+
+                font-size: 17px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         TOP NAVIGATION
+    ===================================================== -->
+
+    <header class="topbar">
+
+        <a
+            class="brand"
+            href="index.html"
+        >
+
+            <span class="brand-icon">
+                V
+            </span>
+
+            <span>
+                VEXTRA
+                <b>IGCSE HUB</b>
+            </span>
+
+        </a>
+
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="past-papers.html">
+                Past Papers
+            </a>
+
+            <a
+                class="active"
+                href="percentage.html"
+            >
+                Calculator
+            </a>
+
+            <a href="pro.html">
+                PRO
+            </a>
+
+            <a href="team-login.html">
+                Team
+            </a>
+
+            <a href="admin-login.html">
+                Admin
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="container page calculator-page">
+
+
+        <!-- ================= HERO ================= -->
+
+        <section class="calculator-hero">
+
+            <span class="eyebrow">
+                SMART STUDY TOOL
+            </span>
+
+            <h1>
+                Percentage
+                <span>Calculator.</span>
+            </h1>
+
+            <p>
+                Calculate your IGCSE percentage instantly.
+                Enter the marks you obtained and the total marks
+                to see your result.
+            </p>
+
+        </section>
+
+
+
+        <!-- ================= CALCULATOR ================= -->
+
+        <section class="percentage-wrapper">
+
+            <div class="percentage-card">
+
+
+                <!-- HEADER -->
+
+                <div class="calculator-header">
+
+                    <div class="calculator-icon">
+                        %
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Calculate Your Percentage
+                        </h2>
+
+                        <p>
+                            Enter your examination marks below.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- INPUTS -->
+
+                <div class="input-grid">
+
+
+                    <div class="input-box">
+
+                        <label for="obtained">
+
+                            Marks Obtained
+
+                            <span>
+                                Your score
+                            </span>
+
+                        </label>
+
+                        <input
+                            id="obtained"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            inputmode="decimal"
+                            placeholder="e.g. 72"
+                        >
+
+                    </div>
+
+
+
+                    <div class="input-box">
+
+                        <label for="total">
+
+                            Total Marks
+
+                            <span>
+                                Maximum score
+                            </span>
+
+                        </label>
+
+                        <input
+                            id="total"
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            inputmode="decimal"
+                            placeholder="e.g. 100"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="calculator-actions">
+
+                    <button
+                        type="button"
+                        class="calculate-btn"
+                        onclick="calculatePercentage()"
+                    >
+                        CALCULATE PERCENTAGE
+                    </button>
+
+                    <button
+                        type="button"
+                        class="clear-btn"
+                        onclick="clearCalculator()"
+                    >
+                        CLEAR
+                    </button>
+
+                </div>
+
+
+
+                <!-- RESULT -->
+
+                <div class="result-panel">
+
+                    <div class="result-top">
+
+                        <span class="result-label">
+                            Your Result
+                        </span>
+
+                        <span
+                            id="gradeBadge"
+                            class="grade-badge"
+                        >
+                            WAITING
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="percentageResult"
+                        class="result-number"
+                    >
+                        —
+                        <span>%</span>
+                    </div>
+
+
+                    <p
+                        id="resultMessage"
+                        class="result-message"
+                    >
+                        Enter your marks above to calculate your percentage.
+                    </p>
+
+
+
+                    <!-- PROGRESS -->
+
+                    <div class="progress-area">
+
+                        <div class="progress-header">
+
+                            <span>
+                                Performance
+                            </span>
+
+                            <span id="progressText">
+                                0%
+                            </span>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div
+                                id="progressFill"
+                                class="progress-fill"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= QUICK EXAMPLES ================= -->
+
+        <section class="quick-section">
+
+            <div class="quick-heading">
+
+                <div>
+
+                    <h2>
+                        Quick Examples
+                    </h2>
+
+                    <p>
+                        Click an example to use it.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-grid">
+
+
+                <div
+                    class="quick-card"
+                    onclick="useExample(72, 100)"
+                >
+
+                    <small>
+                        Example 01
+                    </small>
+
+                    <strong>
+                        72 / 100
+                    </strong>
+
+                    <span>
+                        72%
+                    </span>
+
+                </div>
+
+
+
+                <div
+                    class="quick-card"
+                    onclick="useExample(45, 60)"
+                >
+
+                    <small>
+                        Example 02
+                    </small>
+
+                    <strong>
+                        45 / 60
+                    </strong>
+
+                    <span>
+                        75%
+                    </span>
+
+                </div>
+
+
+
+                <div
+                    class="quick-card"
+                    onclick="useExample(38, 50)"
+                >
+
+                    <small>
+                        Example 03
+                    </small>
+
+                    <strong>
+                        38 / 50
+                    </strong>
+
+                    <span>
+                        76%
+                    </span>
+
+                </div>
+
+
+
+                <div
+                    class="quick-card"
+                    onclick="useExample(82, 100)"
+                >
+
+                    <small>
+                        Example 04
+                    </small>
+
+                    <strong>
+                        82 / 100
+                    </strong>
+
+                    <span>
+                        82%
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= INFO ================= -->
+
+        <div class="calculator-info">
+
+            <strong>
+                How it works:
+            </strong>
+
+            Your percentage is calculated using
+            <strong>
+                (marks obtained ÷ total marks) × 100
+            </strong>.
+            The calculator is designed for quick
+            IGCSE study and examination practice.
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer>
+
+        <b>
+            VEXTRA IGCSE HUB
+        </b>
+
+        <span>
+            © 2026 VEXTRA IGCSE HUB
+        </span>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        function calculatePercentage() {
+
+            const obtainedInput =
+                document.getElementById("obtained");
+
+            const totalInput =
+                document.getElementById("total");
+
+
+            const obtained =
+                parseFloat(obtainedInput.value);
+
+            const total =
+                parseFloat(totalInput.value);
+
+
+            /* ================= VALIDATION ================= */
+
+            if (
+                isNaN(obtained) ||
+                isNaN(total)
+            ) {
+
+                showError(
+                    "Please enter both your marks obtained and total marks."
+                );
+
+                return;
+            }
+
+
+            if (total <= 0) {
+
+                showError(
+                    "Total marks must be greater than 0."
+                );
+
+                return;
+            }
+
+
+            if (obtained < 0) {
+
+                showError(
+                    "Marks obtained cannot be negative."
+                );
+
+                return;
+            }
+
+
+            if (obtained > total) {
+
+                showError(
+                    "Marks obtained cannot be greater than the total marks."
+                );
+
+                return;
+            }
+
+
+            /* ================= CALCULATION ================= */
+
+            const percentage =
+                (obtained / total) * 100;
+
+
+            const rounded =
+                Math.round(percentage * 100) / 100;
+
+
+            /* ================= RESULT ================= */
+
+            document.getElementById(
+                "percentageResult"
+            ).innerHTML =
+                rounded.toFixed(
+                    rounded % 1 === 0 ? 0 : 2
+                ) +
+                '<span>%</span>';
+
+
+            document.getElementById(
+                "progressFill"
+            ).style.width =
+                Math.min(percentage, 100) + "%";
+
+
+            document.getElementById(
+                "progressText"
+            ).textContent =
+                rounded.toFixed(
+                    rounded % 1 === 0 ? 0 : 2
+                ) + "%";
+
+
+            /* ================= PERFORMANCE ================= */
+
+            const performance =
+                getPerformance(percentage);
+
+
+            document.getElementById(
+                "gradeBadge"
+            ).textContent =
+                performance.label;
+
+
+            document.getElementById(
+                "resultMessage"
+            ).textContent =
+                performance.message;
+
+        }
+
+
+
+        /* =====================================================
+           PERFORMANCE
+        ===================================================== */
+
+        function getPerformance(percentage) {
+
+            if (percentage >= 90) {
+
+                return {
+                    label: "EXCELLENT",
+                    message:
+                        "Outstanding result. Keep up the excellent work."
+                };
+
+            }
+
+            if (percentage >= 80) {
+
+                return {
+                    label: "VERY GOOD",
+                    message:
+                        "Very strong performance. You're doing great."
+                };
+
+            }
+
+            if (percentage >= 70) {
+
+                return {
+                    label: "GOOD",
+                    message:
+                        "Good performance. Keep practising to improve further."
+                };
+
+            }
+
+            if (percentage >= 60) {
+
+                return {
+                    label: "SOLID",
+                    message:
+                        "Solid result. A little more revision can push you higher."
+                };
+
+            }
+
+            if (percentage >= 50) {
+
+                return {
+                    label: "PASS",
+                    message:
+                        "You've reached 50%+. Keep working towards a stronger result."
+                };
+
+            }
+
+            return {
+                label: "KEEP GOING",
+                message:
+                    "Keep practising. Every revision session can improve your score."
+            };
+
+        }
+
+
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        function showError(message) {
+
+            document.getElementById(
+                "percentageResult"
+            ).innerHTML =
+                "—<span>%</span>";
+
+
+            document.getElementById(
+                "gradeBadge"
+            ).textContent =
+                "CHECK";
+
+
+            document.getElementById(
+                "resultMessage"
+            ).textContent =
+                message;
+
+
+            document.getElementById(
+                "progressFill"
+            ).style.width =
+                "0%";
+
+
+            document.getElementById(
+                "progressText"
+            ).textContent =
+                "0%";
+
+        }
+
+
+
+        /* =====================================================
+           CLEAR
+        ===================================================== */
+
+        function clearCalculator() {
+
+            document.getElementById(
+                "obtained"
+            ).value = "";
+
+
+            document.getElementById(
+                "total"
+            ).value = "";
+
+
+            document.getElementById(
+                "percentageResult"
+            ).innerHTML =
+                '—<span>%</span>';
+
+
+            document.getElementById(
+                "gradeBadge"
+            ).textContent =
+                "WAITING";
+
+
+            document.getElementById(
+                "resultMessage"
+            ).textContent =
+                "Enter your marks above to calculate your percentage.";
+
+
+            document.getElementById(
+                "progressFill"
+            ).style.width =
+                "0%";
+
+
+            document.getElementById(
+                "progressText"
+            ).textContent =
+                "0%";
+
+
+            document.getElementById(
+                "obtained"
+            ).focus();
+
+        }
+
+
+
+        /* =====================================================
+           QUICK EXAMPLE
+        ===================================================== */
+
+        function useExample(
+            obtained,
+            total
+        ) {
+
+            document.getElementById(
+                "obtained"
+            ).value =
+                obtained;
+
+
+            document.getElementById(
+                "total"
+            ).value =
+                total;
+
+
+            calculatePercentage();
+
+
+            window.scrollTo({
+                top:
+                    document.querySelector(
+                        ".percentage-wrapper"
+                    ).offsetTop - 100,
+                behavior: "smooth"
+            });
+
+        }
+
+
+
+        /* =====================================================
+           ENTER KEY
+        ===================================================== */
+
+        document
+            .getElementById("obtained")
+            .addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (
+                        event.key === "Enter"
+                    ) {
+
+                        calculatePercentage();
+
+                    }
+
+                }
+            );
+
+
+        document
+            .getElementById("total")
+            .addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (
+                        event.key === "Enter"
+                    ) {
+
+                        calculatePercentage();
+
+                    }
+
+                }
+            );
+
+    </script>
+
+
+</body>
+
+</html>

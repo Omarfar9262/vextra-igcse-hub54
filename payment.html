@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Payment | VEXTRA IGCSE HUB
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="payment.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION BAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-logo">
+            V
+        </div>
+
+        <div class="brand-text">
+
+            <h1>
+                VEXTRA
+            </h1>
+
+            <span>
+                IGCSE HUB
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <nav class="main-navigation">
+
+
+        <!-- HOME -->
+
+        <a
+            href="index.html"
+            class="navigation-link"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>
+                Home
+            </span>
+
+        </a>
+
+
+        <!-- VEXTRA PRO -->
+
+        <a
+            href="pro.html"
+            class="navigation-link"
+        >
+
+            <i class="fa-solid fa-crown"></i>
+
+            <span>
+                VEXTRA PRO
+            </span>
+
+        </a>
+
+
+        <!-- =================================================
+             RANK UP
+             CLICKING THIS IMMEDIATELY OPENS rank.html
+        ================================================== -->
+
+        <a
+            href="rank.html"
+            class="navigation-link rank-up-link"
+        >
+
+            <i class="fa-solid fa-trophy"></i>
+
+            <span>
+                RANK UP
+            </span>
+
+        </a>
+
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN PAYMENT PAGE
+===================================================== -->
+
+<main class="payment-container">
+
+
+    <!-- =================================================
+         PAGE HEADER
+    ================================================== -->
+
+    <section class="page-header">
+
+
+        <!-- CHECKOUT STEPS -->
+
+        <div class="step-indicator">
+
+
+            <div class="step completed">
+
+                <span>
+                    1
+                </span>
+
+                <small>
+                    PLAN
+                </small>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <div class="step active">
+
+                <span>
+                    2
+                </span>
+
+                <small>
+                    PAYMENT
+                </small>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <div class="step">
+
+                <span>
+                    3
+                </span>
+
+                <small>
+                    CONFIRM
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SECURITY LABEL -->
+
+        <span class="small-label">
+
+            <i class="fa-solid fa-lock"></i>
+
+            SECURE CHECKOUT
+
+        </span>
+
+
+
+        <h2>
+
+            Complete Your
+
+            <strong>
+                VEXTRA PRO
+            </strong>
+
+            Payment
+
+        </h2>
+
+
+        <p>
+
+            Select your preferred payment method and submit
+            your payment information for verification.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================================
+         CHECKOUT GRID
+    ================================================== -->
+
+    <section class="checkout-grid">
+
+
+        <!-- =================================================
+             LEFT COLUMN
+        ================================================== -->
+
+        <div class="checkout-left">
+
+
+            <!-- =================================================
+                 SELECTED PLAN
+            ================================================== -->
+
+            <div class="card selected-plan-card">
+
+
+                <div class="card-heading">
+
+
+                    <div>
+
+                        <span>
+                            YOUR SELECTED PLAN
+                        </span>
+
+                        <h3 id="planName">
+                            VEXTRA STARTER
+                        </h3>
+
+                    </div>
+
+
+                    <!-- BACK TO PRO -->
+
+                    <button
+                        type="button"
+                        id="changePlan"
+                        class="change-btn"
+                    >
+
+                        Change
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="plan-price">
+
+                    <strong id="planPrice">
+                        99
+                    </strong>
+
+                    <span>
+                        EGP / MONTH
+                    </span>
+
+                </div>
+
+
+
+                <div class="plan-feature-count">
+
+                    <i class="fa-solid fa-check-circle"></i>
+
+                    <span id="featureCount">
+                        Premium features included
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PAYMENT METHODS
+            ================================================== -->
+
+            <div class="card">
+
+
+                <div class="card-title">
+
+
+                    <div class="title-icon">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            PAYMENT
+                        </span>
+
+                        <h3>
+                            Choose Payment Method
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+
+                <div
+                    class="payment-methods"
+                    id="paymentMethods"
+                >
+
+
+                    <!-- =================================================
+                         VODAFONE CASH
+                    ================================================== -->
+
+                    <button
+                        type="button"
+                        class="payment-method"
+                        data-method="vodafone"
+                    >
+
+                        <div class="method-icon vodafone">
+
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+
+                        </div>
+
+
+                        <div class="method-info">
+
+                            <strong>
+                                Vodafone Cash
+                            </strong>
+
+                            <span>
+                                Mobile wallet
+                            </span>
+
+                        </div>
+
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+
+
+                    <!-- =================================================
+                         ORANGE CASH
+                    ================================================== -->
+
+                    <button
+                        type="button"
+                        class="payment-method"
+                        data-method="orange"
+                    >
+
+                        <div class="method-icon orange">
+
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+
+                        </div>
+
+
+                        <div class="method-info">
+
+                            <strong>
+                                Orange Cash
+                            </strong>
+
+                            <span>
+                                Mobile wallet
+                            </span>
+
+                        </div>
+
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+
+
+                    <!-- =================================================
+                         ETISALAT CASH
+                    ================================================== -->
+
+                    <button
+                        type="button"
+                        class="payment-method"
+                        data-method="etisalat"
+                    >
+
+                        <div class="method-icon etisalat">
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                        </div>
+
+
+                        <div class="method-info">
+
+                            <strong>
+                                e& / Etisalat Cash
+                            </strong>
+
+                            <span>
+                                Mobile wallet
+                            </span>
+
+                        </div>
+
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+
+
+                    <!-- =================================================
+                         WE PAY
+                    ================================================== -->
+
+                    <button
+                        type="button"
+                        class="payment-method"
+                        data-method="wepay"
+                    >
+
+                        <div class="method-icon wepay">
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                        </div>
+
+
+                        <div class="method-info">
+
+                            <strong>
+                                WE Pay
+                            </strong>
+
+                            <span>
+                                Mobile wallet
+                            </span>
+
+                        </div>
+
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+
+
+                    <!-- =================================================
+                         INSTAPAY
+                    ================================================== -->
+
+                    <button
+                        type="button"
+                        class="payment-method"
+                        data-method="instapay"
+                    >
+
+                        <div class="method-icon instapay">
+
+                            <i class="fa-solid fa-bolt"></i>
+
+                        </div>
+
+
+                        <div class="method-info">
+
+                            <strong>
+                                InstaPay
+                            </strong>
+
+                            <span>
+                                Instant payment
+                            </span>
+
+                        </div>
+
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PAYMENT INSTRUCTIONS
+            ================================================== -->
+
+            <div
+                class="card payment-instructions"
+                id="paymentInstructions"
+            >
+
+
+                <div class="instructions-header">
+
+
+                    <div class="selected-method-icon">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            PAYMENT INSTRUCTIONS
+                        </span>
+
+                        <h3 id="instructionTitle">
+                            Select a payment method
+                        </h3>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div
+                    class="instruction-content"
+                    id="instructionContent"
+                >
+
+
+                    <div class="instruction-placeholder">
+
+                        <i class="fa-solid fa-arrow-up"></i>
+
+                        <p>
+
+                            Select one of the payment methods
+                            above to see the payment instructions.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PAYMENT FORM
+            ================================================== -->
+
+            <div
+                class="card payment-form-card"
+                id="paymentFormCard"
+            >
+
+
+                <div class="card-title">
+
+
+                    <div class="title-icon">
+
+                        <i class="fa-solid fa-receipt"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            PAYMENT DETAILS
+                        </span>
+
+                        <h3>
+                            Confirm Your Payment
+                        </h3>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <form id="paymentForm">
+
+
+                    <!-- STUDENT NAME -->
+
+                    <div class="form-group">
+
+                        <label for="studentName">
+
+                            Student Name
+
+                            <span>
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            name="studentName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="studentEmail">
+
+                            Email Address
+
+                            <span>
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="email"
+                            id="studentEmail"
+                            name="studentEmail"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- PHONE -->
+
+                    <div class="form-group">
+
+                        <label for="studentPhone">
+
+                            Phone Number
+
+                            <span>
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="tel"
+                            id="studentPhone"
+                            name="studentPhone"
+                            placeholder="01XXXXXXXXX"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- TRANSACTION ID -->
+
+                    <div class="form-group">
+
+                        <label for="transactionId">
+
+                            Transaction / Reference ID
+
+                            <span>
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="transactionId"
+                            name="transactionId"
+                            placeholder="Enter your transaction reference"
+                            required
+                        >
+
+
+                        <small>
+
+                            Enter the reference shown after
+                            completing your payment.
+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- PAYMENT DATE -->
+
+                    <div class="form-group">
+
+                        <label for="paymentDate">
+
+                            Payment Date
+
+                            <span>
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="paymentDate"
+                            name="paymentDate"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         PAYMENT SCREENSHOT
+                    ================================================== -->
+
+                    <div class="form-group">
+
+
+                        <label>
+
+                            Payment Proof
+
+                            <span>
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <label
+                            for="paymentProof"
+                            class="upload-box"
+                        >
+
+
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+
+
+                            <strong>
+
+                                Upload Payment Screenshot
+
+                            </strong>
+
+
+                            <span>
+
+                                PNG, JPG or WEBP — Max 5 MB
+
+                            </span>
+
+
+                            <input
+                                type="file"
+                                id="paymentProof"
+                                name="paymentProof"
+                                accept="image/png,image/jpeg,image/webp"
+                                required
+                            >
+
+
+                        </label>
+
+
+
+                        <div
+                            class="image-preview"
+                            id="imagePreview"
+                        ></div>
+
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         NOTES
+                    ================================================== -->
+
+                    <div class="form-group">
+
+
+                        <label for="paymentNotes">
+
+                            Additional Notes
+
+                        </label>
+
+
+                        <textarea
+                            id="paymentNotes"
+                            name="paymentNotes"
+                            rows="4"
+                            placeholder="Optional information..."
+                        ></textarea>
+
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         TERMS
+                    ================================================== -->
+
+                    <label class="terms">
+
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                            required
+                        >
+
+
+                        <span>
+
+                            I confirm that the payment information
+                            I provided is correct and that I have
+                            selected the correct VEXTRA PRO plan.
+
+                        </span>
+
+
+                    </label>
+
+
+
+                    <!-- =================================================
+                         SUBMIT BUTTON
+                    ================================================== -->
+
+                    <button
+                        type="submit"
+                        class="submit-payment"
+                        id="submitPayment"
+                    >
+
+
+                        <span>
+
+                            Submit Payment for Verification
+
+                        </span>
+
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+
+                    </button>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             RIGHT COLUMN
+        ================================================== -->
+
+        <aside class="checkout-right">
+
+
+            <!-- =================================================
+                 ORDER SUMMARY
+            ================================================== -->
+
+            <div class="card order-summary">
+
+
+                <div class="summary-title">
+
+                    <span>
+                        ORDER SUMMARY
+                    </span>
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                </div>
+
+
+
+                <div class="summary-plan">
+
+
+                    <div class="summary-icon">
+
+                        <i class="fa-solid fa-crown"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong id="summaryPlan">
+
+                            VEXTRA STARTER
+
+                        </strong>
+
+
+                        <span>
+
+                            Monthly subscription
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Plan
+                    </span>
+
+                    <strong id="summaryPrice">
+                        99 EGP
+                    </strong>
+
+                </div>
+
+
+
+                <div class="summary-divider"></div>
+
+
+
+                <div class="summary-total">
+
+                    <span>
+                        TOTAL
+                    </span>
+
+
+                    <strong>
+
+                        <span id="totalPrice">
+                            99
+                        </span>
+
+                        EGP
+
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 VERIFICATION PROCESS
+            ================================================== -->
+
+            <div class="card security-card">
+
+
+                <div class="security-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <h3>
+                    Verification Process
+                </h3>
+
+
+                <p>
+
+                    Your payment request will be reviewed
+                    by the VEXTRA administration team before
+                    your PRO plan is activated.
+
+                </p>
+
+
+
+                <!-- STEP 1 -->
+
+                <div class="security-step">
+
+                    <span>
+                        1
+                    </span>
+
+
+                    <div>
+
+                        <strong>
+                            Submit payment
+                        </strong>
+
+                        <small>
+                            Provide your payment details.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- STEP 2 -->
+
+                <div class="security-step">
+
+                    <span>
+                        2
+                    </span>
+
+
+                    <div>
+
+                        <strong>
+                            Admin verification
+                        </strong>
+
+                        <small>
+                            Your payment is checked.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- STEP 3 -->
+
+                <div class="security-step">
+
+                    <span>
+                        3
+                    </span>
+
+
+                    <div>
+
+                        <strong>
+                            PRO activated
+                        </strong>
+
+                        <small>
+                            Your selected plan is activated.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RANK UP QUICK ACCESS
+            ================================================== -->
+
+            <div class="card rank-card">
+
+
+                <div class="rank-card-icon">
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                </div>
+
+
+                <h3>
+                    Rank Up Your Progress
+                </h3>
+
+
+                <p>
+
+                    Track your IGCSE progress, complete
+                    challenges and unlock higher ranks.
+
+                </p>
+
+
+                <!-- DIRECT LINK TO rank.html -->
+
+                <a
+                    href="rank.html"
+                    class="rank-card-button"
+                >
+
+                    <span>
+                        Open Rank Up
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 HELP
+            ================================================== -->
+
+            <div class="card help-card">
+
+
+                <i class="fa-solid fa-circle-question"></i>
+
+
+                <h3>
+                    Need Help?
+                </h3>
+
+
+                <p>
+
+                    If you have a problem with your payment,
+                    contact VEXTRA support.
+
+                </p>
+
+
+                <button
+                    type="button"
+                    id="contactSupport"
+                >
+
+                    Contact Support
+
+                </button>
+
+
+            </div>
+
+
+        </aside>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     SUCCESS MODAL
+===================================================== -->
+
+<div
+    class="success-overlay"
+    id="successOverlay"
+>
+
+
+    <div class="success-modal">
+
+
+        <div class="success-icon">
+
+            <i class="fa-solid fa-check"></i>
+
+        </div>
+
+
+        <span>
+            PAYMENT SUBMITTED
+        </span>
+
+
+        <h2>
+            Request Received!
+        </h2>
+
+
+        <p>
+
+            Your payment has been submitted successfully
+            and is now waiting for verification.
+
+        </p>
+
+
+
+        <!-- REQUEST ID -->
+
+        <div class="order-id-box">
+
+
+            <span>
+                PAYMENT REQUEST ID
+            </span>
+
+
+            <strong id="generatedOrderId">
+                VEX-000000
+            </strong>
+
+
+        </div>
+
+
+
+        <!-- SUCCESS DETAILS -->
+
+        <div class="success-details">
+
+
+            <div>
+
+                <span>
+                    PLAN
+                </span>
+
+                <strong id="successPlan">
+                    VEXTRA STARTER
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    AMOUNT
+                </span>
+
+                <strong id="successAmount">
+                    99 EGP
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    STATUS
+                </span>
+
+                <strong class="pending">
+                    PENDING
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+
+        <p class="success-note">
+
+            Save your request ID. You may need it when
+            contacting VEXTRA support.
+
+        </p>
+
+
+
+        <button
+            type="button"
+            id="successDone"
+            class="success-btn"
+        >
+
+            Back to VEXTRA PRO
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     VEXTRA PAYMENT AI CHATBOT
+===================================================== -->
+
+<div class="payment-chatbot" id="paymentChatbot">
+
+    <!-- Chat Header -->
+    <div class="chatbot-header">
+
+        <div class="chatbot-avatar">
+            <i class="fa-solid fa-robot"></i>
+        </div>
+
+        <div class="chatbot-header-info">
+            <strong>VEXTRA Payment Assistant</strong>
+            <span>
+                <i class="fa-solid fa-circle"></i>
+                Online
+            </span>
+        </div>
+
+        <button
+            type="button"
+            id="closePaymentChat"
+            class="chatbot-close"
+            aria-label="Close chat"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <!-- Chat Messages -->
+    <div
+        class="chatbot-messages"
+        id="chatbotMessages"
+    ></div>
+
+
+    <!-- Chat Input -->
+    <div class="chatbot-input-area">
+
+        <input
+            type="text"
+            id="chatbotInput"
+            placeholder="Type your answer..."
+            autocomplete="off"
+        >
+
+        <button
+            type="button"
+            id="chatbotSend"
+            aria-label="Send message"
+        >
+            <i class="fa-solid fa-paper-plane"></i>
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Floating Chat Button -->
+
+<button
+    type="button"
+    id="openPaymentChat"
+    class="payment-chat-button"
+>
+
+    <span class="chat-button-icon">
+        <i class="fa-solid fa-robot"></i>
+    </span>
+
+    <span class="chat-button-text">
+        Payment Assistant
+    </span>
+
+    <span class="chat-notification">
+        1
+    </span>
+
+</button>
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    class="toast"
+    id="toast"
+>
+
+
+    <div class="toast-icon">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+    </div>
+
+
+    <div>
+
+        <strong id="toastTitle">
+            Notice
+        </strong>
+
+
+        <p id="toastMessage">
+            Message
+        </p>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="payment.js"></script>
+
+
+</body>
+
+</html>

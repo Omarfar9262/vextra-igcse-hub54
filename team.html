@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VEXTRA Team | Team Area</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="index.html" class="brand">
+        <span class="brand-icon">V</span>
+        <span>VEXTRA <b>IGCSE HUB</b></span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="past-papers.html">Past Papers</a>
+        <a href="percentage.html">Calculator</a>
+        <a href="pro.html">PRO</a>
+        <a class="active" href="team.html">Team</a>
+    </nav>
+
+</header>
+
+
+<main class="container page">
+
+    <section class="page-hero">
+
+        <span class="eyebrow">
+            VEXTRA TEAM
+        </span>
+
+        <h1>
+            Welcome to the
+            <span>Team Area.</span>
+        </h1>
+
+        <p>
+            This is the temporary VEXTRA team dashboard.
+            More team management features will be added later.
+        </p>
+
+    </section>
+
+
+    <section class="grid three">
+
+        <article class="card">
+
+            <div class="icon">📚</div>
+
+            <h3>Past Papers</h3>
+
+            <p>
+                Manage and organize the past papers
+                available on VEXTRA.
+            </p>
+
+            <a href="past-papers.html" class="btn secondary">
+                View Papers
+            </a>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="icon">🛠️</div>
+
+            <h3>Website Tools</h3>
+
+            <p>
+                Future tools for managing and improving
+                the VEXTRA platform.
+            </p>
+
+            <button class="btn secondary" onclick="comingSoon()">
+                Coming Soon
+            </button>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="icon">📊</div>
+
+            <h3>Statistics</h3>
+
+            <p>
+                Future statistics about VEXTRA usage
+                and resources.
+            </p>
+
+            <button class="btn secondary" onclick="comingSoon()">
+                Coming Soon
+            </button>
+
+        </article>
+
+    </section>
+
+
+    <section class="section">
+
+        <div class="panel">
+
+            <span class="eyebrow">
+                TEAM STATUS
+            </span>
+
+            <h2 style="margin-top:10px;">
+                VEXTRA Team Dashboard
+            </h2>
+
+            <p class="muted" style="margin-top:8px;">
+                🟢 Team area is currently online.
+            </p>
+
+            <div style="margin-top:20px;">
+
+                <button
+                    class="btn primary"
+                    onclick="logoutTeam()"
+                >
+                    LOG OUT
+                </button>
+
+                <a
+                    href="index.html"
+                    class="btn secondary"
+                >
+                    HOME
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <b>VEXTRA IGCSE HUB</b>
+
+    <span>
+        ©️ 2026 VEXTRA IGCSE HUB
+    </span>
+
+</footer>
+
+
+<script>
+
+function comingSoon() {
+
+    alert(
+        "🚀 This VEXTRA Team feature is coming soon!"
+    );
+
+}
+
+
+function logoutTeam() {
+
+    window.location.href =
+        "team-login.html";
+
+}
+
+</script>
+
+</body>
+</html>

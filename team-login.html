@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Team Login | VEXTRA IGCSE HUB</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="auth-wrap">
+
+    <section class="auth-card">
+
+        <div class="brand-icon">V</div>
+
+        <span class="eyebrow">VEXTRA TEAM</span>
+
+        <h1>Team Login</h1>
+
+        <p>
+            Sign in to access the VEXTRA team area.
+        </p>
+
+        <label for="teamUser">Username</label>
+        <input
+            id="teamUser"
+            type="text"
+            placeholder="Enter team username"
+            autocomplete="username"
+        >
+
+        <label for="teamPass">Password</label>
+        <input
+            id="teamPass"
+            type="password"
+            placeholder="Enter team password"
+            autocomplete="current-password"
+        >
+
+        <button
+            class="btn primary"
+            type="button"
+            onclick="teamLogin()"
+        >
+            CONTINUE
+        </button>
+
+        <small id="teamMsg"></small>
+
+        <a href="index.html">← Back Home</a>
+
+    </section>
+
+</main>
+
+<script>
+
+const TEAM_ACCOUNTS = [
+    {
+        username: "VEXTRA_TEAM22",
+        password: "TeamVextraMahmoud"
+    },
+    {
+        username: "VEXTRA_TEAM23",
+        password: "TeamVextraAhmed"
+    },
+    {
+        username: "VEXTRA_TEAM24",
+        password: "TeamVextraOmar"
+    }
+];
+
+
+function teamLogin() {
+
+    const username =
+        document.getElementById("teamUser").value.trim();
+
+    const password =
+        document.getElementById("teamPass").value;
+
+    const message =
+        document.getElementById("teamMsg");
+
+
+    // Find matching account
+    const account = TEAM_ACCOUNTS.find(function(user) {
+
+        return (
+            user.username === username &&
+            user.password === password
+        );
+
+    });
+
+
+    // LOGIN SUCCESS
+    if (account) {
+
+        message.textContent =
+            "Login successful! Opening Team Area...";
+
+        message.style.color = "#22c55e";
+
+
+        // Save logged-in team member
+        localStorage.setItem(
+            "VEXTRA_TEAM_SESSION",
+            JSON.stringify({
+                username: account.username,
+                loginTime: new Date().toISOString()
+            })
+        );
+
+
+        setTimeout(() => {
+
+            window.location.href = "team.html";
+
+        }, 700);
+
+
+    }
+
+    // LOGIN FAILED
+    else {
+
+        message.textContent =
+            "Incorrect username or password.";
+
+        message.style.color = "#ef4444";
+
+    }
+
+}
+
+</script>
+
+function teamLogin() {
+
+    const username = document.getElementById("teamUser").value.trim();
+    const password = document.getElementById("teamPass").value;
+    const message = document.getElementById("teamMsg");
+
+    if (username === TEAM_USERNAME && password === TEAM_PASSWORD) {
+
+        message.textContent = "Login successful! Opening Team Area...";
+        message.style.color = "#22c55e";
+
+        setTimeout(() => {
+            window.location.href = "team.html";
+        }, 700);
+
+    } else {
+
+        message.textContent = "Incorrect username or password.";
+        message.style.color = "#ef4444";
+
+    }
+}
+</script>
+
+</body>
+</html>
